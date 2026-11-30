@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 20
           cache: npm
-      - run: npm ci
+      - run: npm install
       - run: npx ng build --base-href /${{ github.event.repository.name }}/
       - uses: actions/upload-pages-artifact@v3
         with:
