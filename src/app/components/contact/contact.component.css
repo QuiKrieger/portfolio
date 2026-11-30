@@ -1,0 +1,19 @@
+h2 {
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+.contact-link {
+  border-bottom-color: var(--color-crimson);
+}
+
+.contact-link:hover {
+  color: var(--color-crimson);
+}
+
+.meta {
+  margin-top: var(--space-4);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--color-ink-soft);
+}

@@ -1,0 +1,269 @@
+/* ==========================================================================
+   Design-Tokens — Japanese Sci-Fi / 80s Neon (Ghostwire-Tokyo-Vibe)
+   Zum Anpassen an die eigene Marke: einfach die Werte hier ändern,
+   sie wirken sich auf die gesamte Seite aus.
+   ========================================================================== */
+:root {
+  /* Dunkelmodus (Standard): regennasse Tokio-Nacht */
+  --color-bg: #090b14;
+  --color-ink: #e9ebf2;
+  --color-ink-soft: #868da3;
+  --color-line: #22263a;
+
+  --color-cyan: #3fe6e6;
+  --color-violet: #9d5cff;
+  --color-magenta: #ff3d94;
+  --color-crimson: #e63950;
+
+  --glow: 10px;
+  --glow-sm: 8px;
+  --scanline-rgb: 255, 255, 255;
+  --scanline-alpha: 0.016;
+  --fog-alpha-1: 0.12;
+  --fog-alpha-2: 0.08;
+  --emblem-opacity: 0.5;
+
+  /* Typografie */
+  --font-display: 'Zen Kaku Gothic New', 'Hiragino Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, monospace;
+
+  /* Layout */
+  --content-width: 720px;
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.75rem;
+  --space-4: 3rem;
+  --space-5: 5rem;
+}
+
+/* Hellmodus: warmer Sandton bei Tag, Cyan bleibt eigenständig erkennbar (fast
+   komplementär zum Hintergrund), Nebel-Flecken und Scanlines bleiben erhalten,
+   nur eingefärbt — bewusst dieselbe Formel wie nachts, nicht neu erfunden. */
+html[data-theme='light'] {
+  --color-bg: #ecdab9;
+  --color-ink: #241c14;
+  --color-ink-soft: #6b5c48;
+  --color-line: #cbb48a;
+
+  --color-cyan: #00c2c2;
+  --color-violet: #8b5cf6;
+  --color-magenta: #ff3da6;
+  --color-crimson: #ff3b42;
+
+  --glow: 7px;
+  --glow-sm: 5px;
+  --scanline-rgb: 36, 28, 20;
+  --scanline-alpha: 0.035;
+  --fog-alpha-1: 0.16;
+  --fog-alpha-2: 0.12;
+  --emblem-opacity: 0.4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  position: relative;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* dezentes CRT-Scanline-Overlay über der gesamten Seite */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(var(--scanline-rgb), 0) 0px,
+    rgba(var(--scanline-rgb), 0) 2px,
+    rgba(var(--scanline-rgb), var(--scanline-alpha)) 3px,
+    rgba(var(--scanline-rgb), 0) 4px
+  );
+}
+
+/* Nebel-/Regenglühen im Hintergrund — gleiche Anordnung in beiden Modi,
+   nur andere Farbrollen */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% -5%, rgba(157, 92, 255, var(--fog-alpha-1)), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 10% 15%, rgba(63, 230, 230, var(--fog-alpha-2)), transparent 60%);
+}
+
+html[data-theme='light'] body::after {
+  background:
+    radial-gradient(ellipse 60% 40% at 80% -5%, rgba(139, 92, 246, var(--fog-alpha-1)), transparent 60%),
+    radial-gradient(ellipse 50% 35% at 10% 15%, rgba(255, 61, 166, var(--fog-alpha-2)), transparent 60%);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0;
+  color: var(--color-ink);
+  transition: color 0.3s ease;
+}
+
+a {
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--color-cyan);
+  padding-bottom: 1px;
+  transition: color 0.2s ease, border-color 0.3s ease;
+}
+
+a:hover {
+  color: var(--color-cyan);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+p {
+  margin: 0;
+  color: var(--color-ink-soft);
+  max-width: 62ch;
+  transition: color 0.3s ease;
+}
+
+/* Layout-Container */
+.page {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--space-3);
+}
+
+.section {
+  position: relative;
+  padding: var(--space-4) 0 var(--space-4) var(--space-4);
+  border-top: 1px solid var(--color-line);
+}
+
+.section:first-of-type {
+  border-top: none;
+}
+
+/* sanftes Einblenden beim ersten Erscheinen im Viewport (einmalig) */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s cubic-bezier(.16, .8, .3, 1), transform 0.9s cubic-bezier(.16, .8, .3, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* vertikales japanisches Sektions-Label am linken Rand, leicht "atmend" wie Leuchtreklame */
+.jp-label {
+  position: absolute;
+  left: -0.2rem;
+  top: var(--space-4);
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-shadow: 0 0 var(--glow) currentColor;
+  animation: neon-breathe 3.2s ease-in-out infinite;
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.sec-id {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 var(--glow-sm) currentColor;
+  animation: neon-breathe 3.2s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.sec-rule {
+  width: 0;
+  height: 2px;
+  margin-bottom: var(--space-3);
+  transition: width 0.7s ease 0.25s;
+}
+.reveal.is-visible .sec-rule {
+  width: 28px;
+}
+
+@keyframes neon-breathe {
+  0%, 100% { opacity: 1; text-shadow: 0 0 var(--glow) currentColor; }
+  50% { opacity: 0.45; text-shadow: 0 0 calc(var(--glow) * 0.3) currentColor; }
+}
+
+/* Farbrollen je Sektion, wie unterschiedliche Leuchtreklamen */
+.c-cyan { color: var(--color-cyan); }
+.c-violet { color: var(--color-violet); }
+.c-magenta { color: var(--color-magenta); }
+.c-crimson { color: var(--color-crimson); }
+.bg-cyan { background: var(--color-cyan); }
+.bg-violet { background: var(--color-violet); }
+.bg-magenta { background: var(--color-magenta); }
+.bg-crimson { background: var(--color-crimson); }
+
+/* Eckklammern-Motiv wie ein Kamera-Sucherrahmen */
+.frame {
+  position: relative;
+  padding: var(--space-3);
+}
+
+.frame::before,
+.frame::after {
+  content: '';
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--color-crimson);
+  border-style: solid;
+}
+
+.frame::before {
+  top: 0;
+  left: 0;
+  border-width: 1px 0 0 1px;
+}
+
+.frame::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 1px 1px 0;
+}

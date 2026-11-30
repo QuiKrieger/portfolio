@@ -1,0 +1,49 @@
+/* Fixiert in der unteren rechten Ecke, eigenes kleines HUD-Element,
+   cyanfarbene Eckklammern zur Unterscheidung vom roten Header-Emblem */
+.theme-switch {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 60;
+  display: flex;
+  padding: 0.4rem;
+}
+
+.theme-switch::before,
+.theme-switch::after {
+  border-color: var(--color-cyan);
+}
+
+.theme-switch button {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.06em;
+  background: transparent;
+  border: 1px solid var(--color-line);
+  color: var(--color-ink-soft);
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.theme-switch button:first-child {
+  border-right: none;
+}
+
+.theme-switch button:hover {
+  color: var(--color-ink);
+}
+
+.theme-switch button.active {
+  color: var(--color-bg);
+  background: var(--color-cyan);
+  border-color: var(--color-cyan);
+}
+
+@media (max-width: 560px) {
+  .theme-switch {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    padding: 0.3rem;
+  }
+}

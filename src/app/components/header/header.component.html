@@ -1,0 +1,21 @@
+<header class="header frame">
+  <div class="emblem" aria-hidden="true"></div>
+
+  <div class="tag-row">
+    <span class="sys-tag c-cyan">PORTFOLIO // {{ year }}</span>
+    <span class="sys-tag c-crimson">識別 — ID_001</span>
+  </div>
+
+  <div class="title-block">
+    <h1>{{ profile.name }}</h1>
+    <p class="role">{{ profile.role }} — {{ profile.location }}</p>
+    <div class="hazard-rule"></div>
+  </div>
+
+  <nav class="links" aria-label="Externe Profile">
+    @for (link of profile.links; track link.url) {
+      <a [href]="link.url" target="_blank" rel="noopener">{{ link.label }}</a>
+    }
+    <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>
+  </nav>
+</header>

@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+import { PROFILE } from '../../data/portfolio-data';
+import { RevealDirective } from '../../directives/reveal.directive';
+
+@Component({
+  selector: 'app-contact',
+  standalone: true,
+  imports: [RevealDirective],
+  templateUrl: './contact.component.html',
+  styleUrl: './contact.component.css',
+})
+export class ContactComponent {
+  profile = PROFILE;
+  year = new Date().getFullYear();
+}

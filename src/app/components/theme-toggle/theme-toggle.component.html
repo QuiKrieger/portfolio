@@ -1,0 +1,16 @@
+<div class="theme-switch frame" role="group" aria-label="Farbmodus">
+  <button
+    type="button"
+    [class.active]="themeService.theme() === 'dark'"
+    (click)="themeService.setTheme('dark')"
+  >
+    夜 DARK
+  </button>
+  <button
+    type="button"
+    [class.active]="themeService.theme() === 'light'"
+    (click)="themeService.setTheme('light')"
+  >
+    昼 LIGHT
+  </button>
+</div>

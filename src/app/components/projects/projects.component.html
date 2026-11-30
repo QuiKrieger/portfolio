@@ -1,0 +1,23 @@
+<section class="section reveal" id="projects" appReveal>
+  <span class="jp-label c-cyan">計画</span>
+  <div class="sec-head">
+    <span class="sec-id c-cyan">SEC. 04</span>
+    <h2>Projekte</h2>
+  </div>
+  <div class="sec-rule bg-cyan"></div>
+
+  <div class="list">
+    @for (project of projects; track project.name) {
+      <article class="project">
+        <h3>
+          @if (project.url) {
+            <a [href]="project.url" target="_blank" rel="noopener">{{ project.name }}</a>
+          } @else {
+            {{ project.name }}
+          }
+        </h3>
+        <p>{{ project.description }}</p>
+      </article>
+    }
+  </div>
+</section>

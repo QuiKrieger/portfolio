@@ -1,0 +1,21 @@
+<section class="section reveal" id="skills" appReveal>
+  <span class="jp-label c-magenta">技能</span>
+  <div class="sec-head">
+    <span class="sec-id c-magenta">SEC. 03</span>
+    <h2>Skills</h2>
+  </div>
+  <div class="sec-rule bg-magenta"></div>
+
+  <div class="groups">
+    @for (group of groups; track group.category) {
+      <div class="group">
+        <p class="category">{{ group.category }}</p>
+        <ul class="items">
+          @for (item of group.items; track item) {
+            <li>{{ item }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </div>
+</section>

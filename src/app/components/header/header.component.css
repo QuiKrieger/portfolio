@@ -1,0 +1,107 @@
+.header {
+  position: relative;
+  padding-top: var(--space-5);
+  padding-bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: header-in 0.9s ease forwards 0.1s;
+}
+
+@keyframes header-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* Poster-Emblem: angedeutete rote Scheibe, wie auf 80er-Anime-Filmplakaten,
+   atmet ganz leicht – bewusst sehr dezent gehalten */
+.emblem {
+  position: absolute;
+  top: -20px;
+  right: -40px;
+  width: 220px;
+  height: 220px;
+  z-index: 0;
+  border-radius: 50%;
+  background-image:
+    repeating-linear-gradient(to bottom, transparent 0 6px, var(--color-bg) 6px 10px),
+    radial-gradient(circle, var(--color-crimson) 55%, transparent 56%);
+  opacity: var(--emblem-opacity);
+  animation: emblem-pulse 8s ease-in-out infinite;
+}
+
+@keyframes emblem-pulse {
+  0%, 100% { opacity: calc(var(--emblem-opacity) - 0.04); }
+  50% { opacity: calc(var(--emblem-opacity) + 0.04); }
+}
+
+.tag-row {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.sys-tag {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+}
+
+.title-block {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 7vw, 3.6rem);
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.role {
+  margin-top: var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-crimson);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Warnstreifen-Trenner statt schlichter Linie */
+.hazard-rule {
+  position: relative;
+  z-index: 1;
+  width: 64px;
+  height: 5px;
+  margin-top: var(--space-2);
+  background: repeating-linear-gradient(45deg, var(--color-crimson) 0 6px, var(--color-bg) 6px 12px);
+}
+
+.links {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+}
+
+@media (max-width: 560px) {
+  .emblem {
+    width: 140px;
+    height: 140px;
+    top: -10px;
+    right: -30px;
+  }
+  .tag-row {
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+}

@@ -1,0 +1,36 @@
+h2 {
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.project {
+  transition: transform 0.25s ease;
+}
+
+.project:hover {
+  transform: translateX(4px);
+}
+
+.project h3 {
+  font-size: 1rem;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.project h3 a {
+  border-bottom-color: var(--color-cyan);
+}
+
+.project h3 a:hover {
+  color: var(--color-cyan);
+}
+
+.project p {
+  margin-top: 0.25rem;
+}
